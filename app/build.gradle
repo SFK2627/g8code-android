@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'xyz.g8code.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'xyz.g8code.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    signingConfigs {
+        release {
+            if (System.getenv('G8_KEYSTORE')) {
+                storeFile file(System.getenv('G8_KEYSTORE'))
+                storePassword System.getenv('G8_STORE_PASSWORD')
+                keyAlias System.getenv('G8_KEY_ALIAS')
+                keyPassword System.getenv('G8_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; if (System.getenv('G8_KEYSTORE')) signingConfig signingConfigs.release }
+    }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
